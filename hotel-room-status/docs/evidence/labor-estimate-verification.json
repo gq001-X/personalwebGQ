@@ -1,16 +1,19 @@
 {
   "date": "2026-11-26",
-  "scope": "reuse_existing_mvp_incremental_delivery",
+  "scope": "restored_original_mvp_delivery_estimate",
+  "original_tasks_and_role_assumptions_restored": true,
+  "project_period_days": 90,
+  "period_basis": "Calendar days provisionally assumed; start date and calendar versus working days await clarification.",
   "spreadsheet_checks": {
-    "baseDays": 11,
-    "bufferDays": 2.2,
-    "totalDays": 13.2,
-    "internalBase": 19241.379310344822,
-    "internalTotal": 23089.655172413786,
-    "quotedBase": 24047.5,
-    "quotedTotal": 28857,
-    "weightedCost": 1749.2163009404385,
-    "weightedQuote": 2186.1363636363635,
+    "baseDays": 29,
+    "bufferDays": 5.8,
+    "totalDays": 34.8,
+    "internalBase": 51978.44827586206,
+    "internalTotal": 62374.137931034464,
+    "quotedBase": 64945,
+    "quotedTotal": 77934,
+    "weightedCost": 1792.3602853745538,
+    "weightedQuote": 2239.4827586206898,
     "salaryRecalculation": true,
     "taskRecalculation": true,
     "bufferRecalculation": true,
@@ -18,13 +21,14 @@
   },
   "excel_checks": {
     "engine": "Microsoft Excel",
-    "total_days": 13.2,
-    "internal_cost": 23089.655172413786,
-    "labor_quote": 28857.0,
+    "project_period_days": 90.0,
+    "total_days": 34.8,
+    "internal_cost": 62374.13793103447,
+    "labor_quote": 77934.0,
     "verified": true
   },
   "csv_columns": 5,
   "work_packages": 17,
   "role_prices_within_course_ranges": true,
-  "visual_review": "Both worksheets reviewed, including updated scope and quarter-day quantities; no clipped text or formula errors."
+  "visual_review": "Both worksheets reviewed, including restored quantities and the new project period; no clipped text or formula errors."
 }
