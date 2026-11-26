@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-26",
+  "spreadsheet_checks": {
+    "baseDays": 29,
+    "bufferDays": 5.8,
+    "totalDays": 34.8,
+    "internalBase": 51978.44827586206,
+    "internalTotal": 62374.137931034464,
+    "quotedBase": 64945,
+    "quotedTotal": 77934,
+    "weightedCost": 1792.3602853745538,
+    "weightedQuote": 2239.4827586206898,
+    "salaryRecalculation": true,
+    "taskRecalculation": true,
+    "bufferRecalculation": true,
+    "invalidInputPropagation": true
+  },
+  "excel_checks": {
+    "engine": "Microsoft Excel",
+    "total_days": 34.8,
+    "internal_cost": 62374.13793103447,
+    "labor_quote": 77934.0,
+    "verified": true
+  },
+  "csv_columns": 5,
+  "work_packages": 17,
+  "role_prices_within_course_ranges": true,
+  "visual_review": "Both worksheets reviewed; no clipped text or formula errors."
+}
