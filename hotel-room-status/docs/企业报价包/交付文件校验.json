@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-26",
+  "hash_rule": "xlsx/docx按原字节；文本CRLF规范为LF后计算SHA256；本清单和ZIP不自哈希",
+  "sha256": {
+    "1-成本拆解表.csv": "4e6a6fd6ef4bd7d47c676994b4e59d47110f1bdc2fcb97d0c0ff4e5164ae9ba1",
+    "3-Token月成本测算表.csv": "d8f07b9d880dc1cfe9bc4fcc65919af16f65b3e5bf3ac53bd34e3c29ce6bd864",
+    "4-部署方案对比表与推荐配置单.csv": "17455dfd64130a26d3fdfa9b02ec40c95f187f75067162d761726c8283ebe484",
+    "4附-推荐配置单.csv": "a509adb5f03058a73cf436c5574ed20afd4f9018b0c59f7c20b80cab0a11617a",
+    "5-客户ROI一页纸.csv": "19e7ca01da64d7ec6c9f62cc6094d6b6f9761e002a5d11ce94d01b51d075982f",
+    "5-客户ROI一页纸.docx": "302cbe66d8d8469d638d5b19d18a8ce15f42ca00ed958ad301fae127777a1e1a",
+    "6-正式报价单.csv": "94b46bd855572f0f1573d419eeedb33e6022f56b585698650e9d6e3e592b5610",
+    "6-正式报价单.docx": "45bb6c22fd058a634c57b166e6f5181a41861c3de95100d4c36c8d86b71aed72",
+    "6附-内部谈判底线.csv": "88e384430484a9fb8c8e3067a7788e0f70f6ce9024aede5e67551afc89566637",
+    "90天实施计划.csv": "44ccde286e5960e2a715cb285f4d7d10fe98158d0aad8971873744dbc206dca3",
+    "README.md": "542dbc03eecc388d2212d9752560fa967fc2f47127d3e4b656270498049321e9",
+    "verify_quote_package.py": "572751144aa9fad0f54195936e1ee42445db64189929f0f8cc77021d03e3f20e",
+    "核验记录.json": "5025113d366bba507b0fa1f44601ec80f20c0b9769354647e11452fade4aef6e",
+    "酒店项目-90天企业报价包.xlsx": "4b233e0ae01732257a13e0e5b93c5acf2c61a21a54658ec756925b8a92563bcd"
+  }
+}

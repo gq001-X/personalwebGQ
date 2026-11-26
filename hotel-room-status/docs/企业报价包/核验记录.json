@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-26",
+  "excel": {
+    "formula_count": 435,
+    "sheets": 11,
+    "reconciliation_checks": 13,
+    "native_charts": 1,
+    "quote": 100974.0,
+    "annual_fee": 11740.0,
+    "first_year_roi": -0.9875641040825269,
+    "mutations": [
+      "volume_to_tokens_and_roi",
+      "hardware_to_quote_and_roi",
+      "salary_to_labor_and_service"
+    ],
+    "original_workbook_unchanged": true
+  },
+  "documents": [
+    {
+      "file": "5-客户ROI一页纸.docx",
+      "pages": 1,
+      "all_pages_visually_reviewed": true
+    },
+    {
+      "file": "6-正式报价单.docx",
+      "pages": 3,
+      "all_pages_visually_reviewed": true
+    }
+  ],
+  "visual_review": {
+    "xlsx_primary_ranges": 14,
+    "docx_pages": 4,
+    "title_border_removed": true,
+    "clipping_observed_in_final_review": false
+  },
+  "limits": [
+    "Token和收益是规划估算，未采集真实酒店运行日志。",
+    "硬件预算未向供应商询价，时延与SLA是待验收目标。",
+    "Word通过本机Microsoft Word导出PDF逐页复核；LibreOffice在本机不可用。",
+    "13项关系、435条公式和3组输入联动已通过原生Excel检查；最终格式调整前后公式签名一致。"
+  ]
+}
