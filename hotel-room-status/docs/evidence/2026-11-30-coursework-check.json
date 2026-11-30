@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "data": {
+    "combined": {
+      "ok": true,
+      "sheets": 11,
+      "formulas": 435,
+      "quote": 100974,
+      "period_days": 90,
+      "reconciliation_checks": 13
+    },
+    "standalone": [
+      {
+        "file": "成本拆解表.xlsx",
+        "formulas": 257,
+        "numeric_cells_compared": 377,
+        "external_links": 0,
+        "sha256_match": true
+      },
+      {
+        "file": "Token月成本测算表.xlsx",
+        "formulas": 41,
+        "numeric_cells_compared": 91,
+        "external_links": 0,
+        "sha256_match": true
+      },
+      {
+        "file": "部署方案对比表与推荐配置单.xlsx",
+        "formulas": 103,
+        "numeric_cells_compared": 173,
+        "external_links": 0,
+        "sha256_match": true
+      },
+      {
+        "file": "客户ROI一页纸.xlsx",
+        "formulas": 412,
+        "numeric_cells_compared": 622,
+        "external_links": 0,
+        "sha256_match": true
+      },
+      {
+        "file": "正式报价单.xlsx",
+        "formulas": 278,
+        "numeric_cells_compared": 415,
+        "external_links": 0,
+        "sha256_match": true
+      }
+    ],
+    "static_copies_checked": 8,
+    "native_office_recalculated_this_run": false,
+    "scope": "文件哈希、OOXML结构、已有公式缓存及版本一致性；不替代修改后的Excel重算、模型实测或线上验收。"
+  },
+  "error": {
+    "code": "",
+    "msg": ""
+  }
+}

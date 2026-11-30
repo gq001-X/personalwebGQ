@@ -1,0 +1,10 @@
+[
+  {
+    "case": "missing_standalone_file",
+    "result": "correctly_rejected"
+  },
+  {
+    "case": "changed_standalone_file",
+    "result": "correctly_rejected"
+  }
+]
