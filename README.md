@@ -1,4 +1,12 @@
-# personalwebGQ - 个人网页项目
+# 郭庆的开源课程项目
+
+## 综合项目评审入口
+
+**酒店房态与入住协同**的代码、启动方式、测试和交付资料集中在项目目录。[打开酒店项目](hotel-room-status/README.md)
+
+- [12 月 3 日评审整改与证据索引](hotel-room-status/docs/12月3日评审整改.md)
+- [项目专属提交历史](https://github.com/gq001-X/personalwebGQ/commits/main/hotel-room-status)
+- [六框架实践进度](framework-practice/README.md)
 
 这是上海杉达学院计算机专业学生 **郭庆** 的开源课程个人主页项目。
 

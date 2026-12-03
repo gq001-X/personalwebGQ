@@ -24,7 +24,7 @@ python scripts/verify_coursework.py # 检查文件完整性、引用、已有计
 
 ## 教师验收入口
 
-- [在线免登录演示](https://cst-poker-threaded-applications.trycloudflare.com)
+- [12 月 3 日评审整改与证据索引](docs/12月3日评审整改.md)
 - [完整验收步骤与账号交付说明](docs/教师验收入口.md)
 - [Issue 与 PR 的 Word 报告](docs/Issue与PR提交记录.docx)
 
