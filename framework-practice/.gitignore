@@ -1,0 +1,9 @@
+.env
+.env.*
+__pycache__/
+.venv*/
+01-LangChain/报销制度说明.txt
+02-LangGraph/报销制度说明.txt
+03-LlamaIndex/data/
+04-CrewAI/报销制度说明.txt
+06-LiteLLM/报销制度说明.txt
