@@ -7,6 +7,7 @@
 - [12 月 3 日评审整改与证据索引](hotel-room-status/docs/12月3日评审整改.md)
 - [项目专属提交历史](https://github.com/gq001-X/personalwebGQ/commits/main/hotel-room-status)
 - [六框架实践进度](framework-practice/README.md)
+- [Ollama 本地部署作业 Word](ollama-homework/docs/f25015325-郭庆-Ollama本地部署.docx)
 
 这是上海杉达学院计算机专业学生 **郭庆** 的开源课程个人主页项目。
 
