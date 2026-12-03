@@ -26,6 +26,7 @@ python scripts/verify_coursework.py # 检查文件完整性、引用、已有计
 
 - [12 月 3 日评审整改与证据索引](docs/12月3日评审整改.md)
 - [完整验收步骤与账号交付说明](docs/教师验收入口.md)
+- [Ollama 本地部署作业 Word（三张终端截图）](docs/f25015325-郭庆-Ollama本地部署.docx)
 - [Issue 与 PR 的 Word 报告](docs/Issue与PR提交记录.docx)
 
 访客无需密码即可查看公开样例；工作人员功能的登录凭证随教师验收材料单独提交。
