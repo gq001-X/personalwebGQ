@@ -1,0 +1,13 @@
+PS 06-LiteLLM> python litellm_demo.py
+模型： ollama_chat/qwen2.5:3b
+问： 出差住宿标准是多少？
+答： 一线城市 500 元/晚，二线城市 350 元/晚。
+Token 用量： {'completion_tokens': 21, 'prompt_tokens': 291, 'total_tokens': 312}
+问： 3000 元的报销谁审批？
+答： 文档未提及，建议咨询财务部。
+Token 用量： {'completion_tokens': 10, 'prompt_tokens': 297, 'total_tokens': 307}
+问： 给客户买的礼品能报销吗？
+答： 文档未提及，建议咨询财务部。
+Token 用量： {'completion_tokens': 10, 'prompt_tokens': 294, 'total_tokens': 304}
+
+退出码：0 | 测量用时：26.84 秒

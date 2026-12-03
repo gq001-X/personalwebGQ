@@ -1,0 +1,42 @@
+PS 04-CrewAI> $env:LAB_NO_REVIEWER='1'; python crewai_team.py
+模型：qwen3:8b | 模式：减员
+Using an approximate input token count for model 'qwen3:8b': assuming one token per four characters because a native token count is unavailable.
+The context window of model 'qwen3:8b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'qwen3:8b': assuming one token per four characters because a native token count is unavailable.
+
+
+┌────────────────────────────── Execution trace ──────────────────────────────┐
+│                                                                             │
+│  See this run step by step?                                                 │
+│                                                                             │
+│  Use CrewAI AMP to observe every agent decision, tool call and LLM call.    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+View trace? [y/N] (20s timeout):
+【制度查询员】
+**事实清单及逐字原文：**
+1. **住宿条款原文**：
+   "住宿标准：一线城市 500 元/晚，二线城市 350 元/晚，超出部分自理"
+
+2. **审批条款原文**：
+   "审批分档：500 元以下部门负责人审批；500–5000 元财务经理审批；5000 元以上总经理审批"
+
+3. **提交材料条款原文**：
+   "提交要求：费用发生后 30 天内在报销系统提交，附电子发票（PDF）和行程单"
+
+4. **礼品条款检查结果**：
+   制度中未提及礼品相关条款。
+
+【答复撰稿员】
+**三问答复**
+1. **出差住宿标准**：一线城市 500 元/晚，二线城市 350 元/晚，超出标准部分需自理。
+2. **3000 元报销审批**：3000 元属于 500–5000 元区间，需财务经理审批。
+3. **客户礼品报销**：制度未提及礼品相关条款，因此不可报销。
+
+**材料清单**
+- 电子发票（PDF 格式）
+- 出差行程单
+- **缺失项**：礼品相关材料（文档未提及）
+完成。
+
+退出码：0 | 测量用时：13.79 秒

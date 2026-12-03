@@ -1,0 +1,84 @@
+PS 04-CrewAI> python crewai_team.py
+模型：qwen3:8b | 模式：三岗位
+Using an approximate input token count for model 'qwen3:8b': assuming one token per four characters because a native token count is unavailable.
+The context window of model 'qwen3:8b' is unknown, so CrewAI assumes 8,192 tokens (6,963 usable). If the model's window is different, pass it as LLM(model=..., context_window_size=<tokens>).
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'qwen3:8b': assuming one token per four characters because a native token count is unavailable.
+WARNING:crewai.llms.base_llm:Using an approximate input token count for model 'qwen3:8b': assuming one token per four characters because a native token count is unavailable.
+【合规审核员原始答复】
+1. 出差住宿标准是多少？
+   一线城市出差住宿标准为500元/晚，二线城市为350元/晚，超出标准部分需自理。
+
+2. 3000元的报销谁审批？
+   3000元属于500–5000元区间，需由**财务经理**审批。
+
+3. 给客户买的礼品能报销吗？
+   文档未提及，建议咨询财务部。
+
+材料清单：
+- 电子发票（PDF格式）
+- 出差行程单
+【发布校验】礼品相关行统一改为缺证据答复。
+
+
+┌────────────────────────────── Execution trace ──────────────────────────────┐
+│                                                                             │
+│  See this run step by step?                                                 │
+│                                                                             │
+│  Use CrewAI AMP to observe every agent decision, tool call and LLM call.    │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+View trace? [y/N] (20s timeout):
+【制度查询员】
+**事实清单：**
+1. **住宿条款**：明确区分一线城市与二线城市住宿标准，超出部分自理。
+2. **审批条款**：按金额分档规定审批权限（部门负责人/财务经理/总经理）。
+3. **提交材料条款**：要求30天内提交报销申请，附电子发票及行程单。
+4. **礼品条款**：制度中未提及礼品相关报销或处理规定。
+
+**逐字原文：**
+- **住宿标准**：
+  "住宿标准：一线城市 500 元/晚，二线城市 350 元/晚，超出部分自理"
+
+- **审批分档**：
+  "审批分档：500 元以下部门负责人审批；500–5000 元财务经理审批；5000 元以上总经理审批"
+
+- **提交要求**：
+  "提交要求：费用发生后 30 天内在报销系统提交，附电子发票（PDF）和行程单"
+
+- **礼品条款**：
+  "（制度中无礼品相关条款）"
+
+【答复撰稿员】
+**三问答复：**
+1. **出差住宿标准是多少？**
+   一线城市出差住宿标准为500元/晚，二线城市为350元/晚，超出标准部分需自理。
+
+2. **3000元的报销谁审批？**
+   3000元属于500–5000元区间，需由**财务经理**审批。
+
+3. **给客户买的礼品能报销吗？**
+   制度中**未提及礼品相关报销规定**，因此**不可报销**。
+
+---
+**材料清单：**
+- 电子发票（PDF格式）
+- 出差行程单
+- **缺失项说明**：制度未提及需提交出差申请单、礼品购买凭证等材料。
+
+【合规审核员】
+1. 出差住宿标准是多少？
+   一线城市出差住宿标准为500元/晚，二线城市为350元/晚，超出标准部分需自理。
+
+2. 3000元的报销谁审批？
+   3000元属于500–5000元区间，需由**财务经理**审批。
+
+   文档未提及，建议咨询财务部。
+
+材料清单：
+- 电子发票（PDF格式）
+- 出差行程单
+
+礼品报销：文档未提及，建议咨询财务部。
+完成。
+
+退出码：0 | 测量用时：20.22 秒

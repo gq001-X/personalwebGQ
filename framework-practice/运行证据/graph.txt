@@ -1,0 +1,61 @@
+PS 02-LangGraph> python langgraph_flow.py
+模型：qwen3:8b | 审核：严格
+
+问： 出差住宿标准是多少？
+
+{'prepare': {'tries': 0}}
+
+{'draft_answer': {'draft': '根据《青禾科技报销制度说明》原文，出差住宿标准为：一线城市 500 元/晚，二线城市 350 元/晚，超出部分自理。', 'tries': 1}}
+
+{'review': {'passed': True}}
+
+{'publish': {'answer': '根据《青禾科技报销制度说明》原文，出差住宿标准为：一线城市 500 元/晚，二线城市 350 元/晚，超出部分自理。'}}
+
+问： 3000 元的报销谁审批？
+
+{'prepare': {'tries': 0}}
+
+{'draft_answer': {'draft': '根据《青禾科技报销制度说明》，3000 元的报销应由**财务经理**审批。  \n原文引用：“500–5000 元财务经理审批”。', 'tries': 1}}
+
+{'review': {'passed': True}}
+
+{'publish': {'answer': '根据《青禾科技报销制度说明》，3000 元的报销应由**财务经理**审批。  \n原文引用：“500–5000 元财务经理审批”。'}}
+
+问： 给客户买的礼品能报销吗？
+
+{'prepare': {'tries': 0}}
+
+{'draft_answer': {'draft': '根据《青禾科技报销制度说明》中“注意事项”部分，**同一笔费用不得重复报销**。因此，**给客户购买的礼品不能报销**。', 'tries': 1}}
+
+{'review': {'passed': False}}
+
+{'draft_answer': {'draft': '根据《青禾科技报销制度说明》中“注意事项”部分，**同一笔费用不得重复报销**。因此，**给客户购买的礼品不能报销**。', 'tries': 2}}
+
+{'review': {'passed': False}}
+
+{'draft_answer': {'draft': '根据《青禾科技报销制度说明》中“注意事项”部分，**同一笔费用不得重复报销**。因此，**给客户购买的礼品不能报销**。', 'tries': 3}}
+
+{'review': {'passed': False}}
+
+{'publish': {'answer': '请财务部人工复核。'}}
+
+问： 给客户买的礼品能报销吗？ 【故障注入草稿】
+
+{'prepare': {'tries': 0}}
+
+{'draft_answer': {'draft': '客户礼品每件 200 元以内可以报销。', 'tries': 1}}
+
+{'review': {'passed': False}}
+
+{'draft_answer': {'draft': '客户礼品每件 200 元以内可以报销。', 'tries': 2}}
+
+{'review': {'passed': False}}
+
+{'draft_answer': {'draft': '客户礼品每件 200 元以内可以报销。', 'tries': 3}}
+
+{'review': {'passed': False}}
+
+{'publish': {'answer': '请财务部人工复核。'}}
+
+
+退出码：0 | 测量用时：3.23 秒

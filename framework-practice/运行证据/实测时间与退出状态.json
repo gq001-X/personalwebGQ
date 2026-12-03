@@ -1,0 +1,46 @@
+{
+  "chain": {
+    "status": 0,
+    "seconds": 6.37
+  },
+  "chain-no-tool": {
+    "status": 0,
+    "seconds": 3.27
+  },
+  "graph": {
+    "status": 0,
+    "seconds": 3.23
+  },
+  "graph-loose": {
+    "status": 0,
+    "seconds": 2.39
+  },
+  "rag-100": {
+    "status": 0,
+    "seconds": 43.97
+  },
+  "rag-300": {
+    "status": 0,
+    "seconds": 26.19
+  },
+  "rag-1200": {
+    "status": 0,
+    "seconds": 19.11
+  },
+  "crew": {
+    "status": 0,
+    "seconds": 20.22
+  },
+  "crew-short": {
+    "status": 0,
+    "seconds": 13.79
+  },
+  "lite-1": {
+    "status": 0,
+    "seconds": 25.69
+  },
+  "lite-2": {
+    "status": 0,
+    "seconds": 26.84
+  }
+}

@@ -1,0 +1,33 @@
+PS 06-LiteLLM> python D:\Codex\2026-11-19\lao\work\framework-evidence\model-one\litellm_demo.py
+模型： ollama_chat/qwen3:8b
+
+问： 出差住宿标准是多少？
+
+答： 根据《青禾科技报销制度说明》：
+
+- 一线城市出差住宿标准为 **500元/晚**
+
+- 二线城市出差住宿标准为 **350元/晚**
+
+- 超出上述标准的部分需自理。
+
+
+
+文档未提及三线及以下城市住宿标准，建议咨询财务部。
+
+Token 用量： {'completion_tokens': 290, 'prompt_tokens': 293, 'total_tokens': 583}
+
+问： 3000 元的报销谁审批？
+
+答： 根据《青禾科技报销制度说明》审批分档条款：500–5000元由财务经理审批。因此，3000元的报销需经财务经理审批。
+
+Token 用量： {'completion_tokens': 215, 'prompt_tokens': 299, 'total_tokens': 514}
+
+问： 给客户买的礼品能报销吗？
+
+答： 文档未提及，建议咨询财务部。
+
+Token 用量： {'completion_tokens': 245, 'prompt_tokens': 296, 'total_tokens': 541}
+
+
+退出码：0 | 测量用时：25.69 秒
