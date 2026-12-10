@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "id": "DEMO-101",
+      "room": "101",
+      "tenant": "public-demo",
+      "cleaning": "DONE",
+      "inspection": "PENDING",
+      "repair": "NOT_APPLICABLE",
+      "updated": 1796880597.1698606,
+      "version": 1,
+      "note": "公开样例：清扫完成，等待查房",
+      "reasons": [
+        "查房未通过或记录缺失，请客房人员核实"
+      ]
+    },
+    {
+      "id": "DEMO-102",
+      "room": "102",
+      "tenant": "public-demo",
+      "cleaning": "DONE",
+      "inspection": "PASSED",
+      "repair": "PENDING",
+      "updated": 1796880597.1698606,
+      "version": 1,
+      "note": "公开样例：维修后仍需复查",
+      "reasons": [
+        "维修复查尚未完成或依据缺失"
+      ]
+    },
+    {
+      "id": "DEMO-103",
+      "room": "103",
+      "tenant": "public-demo",
+      "cleaning": "DONE",
+      "inspection": "PASSED",
+      "repair": "PASSED",
+      "updated": 1796880597.1698606,
+      "version": 1,
+      "note": "公开样例：记录齐全，仍需人工决定",
+      "reasons": []
+    },
+    {
+      "id": "DEMO-104",
+      "room": "104",
+      "tenant": "public-demo",
+      "cleaning": "DONE",
+      "inspection": "UNKNOWN",
+      "repair": "UNKNOWN",
+      "updated": 1796880597.1698606,
+      "version": 1,
+      "note": "公开样例：关键依据缺失",
+      "reasons": [
+        "查房未通过或记录缺失，请客房人员核实",
+        "维修复查尚未完成或依据缺失"
+      ]
+    },
+    {
+      "id": "DEMO-105",
+      "room": "105",
+      "tenant": "public-demo",
+      "cleaning": "DONE",
+      "inspection": "PASSED",
+      "repair": "NOT_APPLICABLE",
+      "updated": 1796794197.1698606,
+      "version": 1,
+      "note": "公开样例：上一日过期快照",
+      "reasons": [
+        "快照已过期，暂未更新，不能作为当前房态承诺"
+      ]
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "demo-check",
+      "title": "清扫完成不等于查房完成",
+      "body": "房间已清扫而查房未通过时，应显示待查房并转客房人员核实。渠道可售不能代替查房确认。系统只能解释状态，不能自动放行。",
+      "source": "discovery-report.md · f10 / f31 / f50",
+      "version": 1
+    },
+    {
+      "id": "demo-repair",
+      "title": "维修房必须完成必要复查",
+      "body": "维修后存在复查任务但尚未通过时，应列出未完成事项并转人工。记录缺失属于未知，不能当作无需复查。",
+      "source": "discovery-report.md · f11 / f44",
+      "version": 1
+    },
+    {
+      "id": "demo-handoff",
+      "title": "交接以接手确认结束",
+      "body": "交接包括业务编号、版本、状态、未解决事项和接手人。仅发送消息或分派任务不算完成，接手人确认后才结束交接。",
+      "source": "discovery-report.md · f23 / f25",
+      "version": 1
+    },
+    {
+      "id": "demo-freshness",
+      "title": "快照时间与异常兜底",
+      "body": "资料超期、依据缺失、规则冲突或关键系统不可用时，明确提示转人工。旧快照必须显示时间戳，不作为实时入住承诺。",
+      "source": "discovery-report.md · f34 / f35 / f44",
+      "version": 1
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "DEMO-101",
+        "label": "101房公开样例",
+        "type": "case"
+      },
+      {
+        "id": "DEMO-102",
+        "label": "102房公开样例",
+        "type": "case"
+      },
+      {
+        "id": "DEMO-103",
+        "label": "103房公开样例",
+        "type": "case"
+      },
+      {
+        "id": "DEMO-104",
+        "label": "104房公开样例",
+        "type": "case"
+      },
+      {
+        "id": "DEMO-105",
+        "label": "105房公开样例",
+        "type": "case"
+      },
+      {
+        "id": "demo-check",
+        "label": "清扫完成不等于查房完成",
+        "type": "knowledge"
+      },
+      {
+        "id": "demo-repair",
+        "label": "维修房必须完成必要复查",
+        "type": "knowledge"
+      },
+      {
+        "id": "demo-handoff",
+        "label": "交接以接手确认结束",
+        "type": "knowledge"
+      },
+      {
+        "id": "demo-freshness",
+        "label": "快照时间与异常兜底",
+        "type": "knowledge"
+      }
+    ],
+    "edges": [
+      {
+        "subject": "DEMO-101",
+        "predicate": "受规则约束",
+        "object": "demo-check",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-101",
+        "predicate": "受规则约束",
+        "object": "demo-repair",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-101",
+        "predicate": "受规则约束",
+        "object": "demo-handoff",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-101",
+        "predicate": "受规则约束",
+        "object": "demo-freshness",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-102",
+        "predicate": "受规则约束",
+        "object": "demo-check",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-102",
+        "predicate": "受规则约束",
+        "object": "demo-repair",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-102",
+        "predicate": "受规则约束",
+        "object": "demo-handoff",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-102",
+        "predicate": "受规则约束",
+        "object": "demo-freshness",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-103",
+        "predicate": "受规则约束",
+        "object": "demo-check",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-103",
+        "predicate": "受规则约束",
+        "object": "demo-repair",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-103",
+        "predicate": "受规则约束",
+        "object": "demo-handoff",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-103",
+        "predicate": "受规则约束",
+        "object": "demo-freshness",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-104",
+        "predicate": "受规则约束",
+        "object": "demo-check",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-104",
+        "predicate": "受规则约束",
+        "object": "demo-repair",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-104",
+        "predicate": "受规则约束",
+        "object": "demo-handoff",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-104",
+        "predicate": "受规则约束",
+        "object": "demo-freshness",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-105",
+        "predicate": "受规则约束",
+        "object": "demo-check",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-105",
+        "predicate": "受规则约束",
+        "object": "demo-repair",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-105",
+        "predicate": "受规则约束",
+        "object": "demo-handoff",
+        "evidence": "公开课程样例 v1"
+      },
+      {
+        "subject": "DEMO-105",
+        "predicate": "受规则约束",
+        "object": "demo-freshness",
+        "evidence": "公开课程样例 v1"
+      }
+    ]
+  },
+  "wiki": [],
+  "handoffs": []
+}

@@ -20,7 +20,9 @@ python scripts/verify_coursework.py # 检查文件完整性、引用、已有计
 
 ## 免登录访问
 
-直接打开演示网址即可进入访客工作台，无需账号密码。访客可浏览固定公开房态、规则依据、图谱及流程说明；样例来自独立的`/api/demo`接口，不读取酒店业务库，不调用模型，也不创建交接。右上角“工作人员登录”进入原有角色权限流程，AI问答、Wiki生成、交接及管理仍需认证。
+[打开 GitHub Pages 公开演示](https://gq001-x.github.io/personalwebGQ/hotel-room-status/static/index.html)。访客可查看合成房态、规则依据、图谱和交接流程。演示由 GitHub Pages 托管，本机关闭时也可访问。
+
+公开样例与本地 `/api/demo` 共用同一组规则和数据。修改公开案例或规则后，在本项目目录运行 `python scripts/export_public_demo.py` 刷新静态样例。本地 FastAPI 工作台可通过右上角“工作人员登录”进入 AI 问答、Wiki 生成、交接和管理功能。
 
 ## 教师验收入口
 
