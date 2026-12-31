@@ -34,8 +34,12 @@ def main(): # 命令行真实自测入口
             response = client.post("/api/checks", headers=headers["admin_a"], json={"case_id": case["id"], "expected_version": case["version"]}) # 真正推理
             response.raise_for_status(); run = response.json()["data"] # 保留失败HTTP语义
             assert run["answer"]["mode"] == "ollama" and run["needs_human"] # 规则降级不能冒充模型验收
+            assert run["handoff"]["room"] == case["room"] and run["handoff"]["tasks"]
             response = client.post("/api/handoffs", headers=headers["admin_a"], json={"run_id": run["id"], "receiver": "house_a", "confirmed": True, "note": "验证脚本创建的合成交接"}) # 已审核的测试样本
             response.raise_for_status(); task = response.json()["data"] # 获取真实任务
+            pending = client.get("/api/handoffs", headers=headers["house_a"]).json()["data"]
+            assigned = next(t for t in pending if t["id"] == task["id"])
+            assert assigned["plan"] == run["handoff"] and assigned["status"] == "ASSIGNED"
             response = client.post("/api/handoffs/" + task["id"] + "/accept", headers=headers["house_a"]) # 指定人员确认
             assert response.json()["data"]["status"] == "ACCEPTED" # 接手状态落库
             response = client.post("/api/ask", headers=headers["admin_a"], json={"question": "房间已清扫但还未查房，应该如何交接？"}) # 使用固定验收题真实问答
@@ -43,7 +47,8 @@ def main(): # 命令行真实自测入口
             response = client.post("/api/wiki/compile", headers=headers["admin_a"], json={"source_id": "a-check"}) # 模型整理草稿
             response.raise_for_status(); draft = response.json()["data"] # 不自动发布未经审核的自由文本
             assert draft["status"] == "DRAFT" # 发布需另行通过管理员界面审核
-            report["checks"].extend(["真实Ollama核对", "人工交接闭环", "真实RAG问答", "真实Wiki草稿"]) # 不声称已自动发布
+            report["model"] = run["answer"]["model"]
+            report["checks"].extend(["真实Ollama核对", "待办清单一致", "指定账号接手", "真实RAG问答", "真实Wiki草稿"]) # 不声称已自动发布
         for auth in headers.values(): # 验证完成撤销脚本会话
             client.post("/api/logout", headers=auth) # 避免留下不必要的有效令牌
     (ROOT / "runtime" / "verification.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8") # 无凭证的结果文件

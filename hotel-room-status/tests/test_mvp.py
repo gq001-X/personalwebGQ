@@ -149,6 +149,45 @@ class MVPTests(unittest.TestCase): # 每个用例使用全新隔离数据
             conn.execute("UPDATE knowledge SET version=version+1 WHERE id='a-check'") # 改变依据版本
         self.assertEqual(self.request("POST", "/api/handoffs/" + task["id"] + "/accept", "house_a").status_code, 409) # 禁止使用旧规则确认
 
+    def test_receiver_gets_persisted_plan_without_model_context(self):
+        run = self.run_case("A-104")
+        self.assertEqual(run["codes"], ["INSPECTION", "REPAIR"])
+        self.assertEqual(self.assign(run).status_code, 200)
+        items = self.request("GET", "/api/handoffs", "house_a").json()["data"]
+        self.assertEqual(items[0]["plan"], run["handoff"])
+        self.assertEqual(len(items[0]["plan"]["tasks"]), 2)
+        self.assertNotIn("check_result", items[0])
+        self.assertNotIn("evidence", items[0])
+        self.assertEqual(self.request("GET", "/api/handoffs", "house_b").json()["data"], [])
+
+    def test_snapshot_expires_while_waiting_for_assignment(self):
+        run = self.run_case("A-103")
+        # 只推进房态时钟，不使测试会话失效。
+        with patch("app.skills.time") as clock:
+            clock.time.return_value = run["as_of"] + 43201
+            self.assertEqual(self.assign(run).status_code, 409)
+        self.assertEqual(self.request("GET", "/api/handoffs").json()["data"], [])
+
+    def test_snapshot_expires_while_waiting_for_receiver(self):
+        run = self.run_case("A-101")
+        task = self.assign(run).json()["data"]
+        path = "/api/handoffs/" + task["id"] + "/accept"
+        with patch("app.skills.time") as clock:
+            clock.time.return_value = run["as_of"] + 43201
+            response = self.request("POST", path, "house_a")
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(response.json()["error"]["code"], "VERSION_CONFLICT")
+        saved = self.request("GET", "/api/handoffs", "front_a").json()["data"][0]
+        self.assertEqual(saved["status"], "ASSIGNED")
+        self.assertIsNone(saved["accepted"])
+
+    def test_expired_record_can_be_sent_for_explicit_reinspection(self):
+        run = self.run_case("A-105")
+        self.assertIn("EXPIRED", run["codes"])
+        self.assertIn("最新记录", run["handoff"]["tasks"][-1])
+        self.assertTrue(run["needs_human"])
+        self.assertEqual(self.assign(run).status_code, 200)
+
     def test_public_demo_is_separate_and_read_only(self): # 免登录不能扩大酒店数据范围
         """无入参、无返回值；公开接口泄漏内部资料、写入记录或绕过原鉴权时失败。"""
         with core.database() as conn: # 给真实酒店资料添加测试哨兵

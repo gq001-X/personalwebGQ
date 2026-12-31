@@ -1,0 +1,41 @@
+.practice-rooms,.practice-grid,.practice-heading,.practice-consent,.practice-log li{display:grid;gap:14px}
+.practice-rooms{grid-template-columns:repeat(5,minmax(0,1fr));margin:0 0 20px}
+.practice-tab{background:white;text-align:left;font-size:1.1rem;border:1px solid #c4d2d9;color:var(--navy);padding:15px 18px}
+.practice-tab small{display:block;color:var(--muted);font-weight:400;font-size:.86rem;margin-top:5px}
+.practice-tab[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.practice-tab[aria-pressed=true] small{color:#c7ecdd}
+.practice-grid{grid-template-columns:1.05fr 1fr;gap:20px}
+.practice-heading{grid-template-columns:1fr auto;align-items:center;margin-bottom:18px}
+.practice-heading h2{margin:0}
+.practice-list{padding-left:1.4em;font-size:.96rem;line-height:1.8}
+.practice-list li::marker{color:var(--green)}
+.practice-details>summary{cursor:pointer;color:var(--green);font-weight:600}
+.practice-consent{grid-template-columns:auto 1fr;align-items:center;gap:8px}
+.practice-consent input{width:17px;height:17px;accent-color:var(--green);margin:0}
+.practice-status{background:#eef7f4;border-left:3px solid var(--green);color:#12483d;padding:10px 14px;font-size:.93rem;overflow-wrap:anywhere}
+.practice-grid button{margin:4px 8px 0 0}
+.practice-log{padding:0;margin:0 0 22px;list-style:none}
+.practice-log li{grid-template-columns:70px minmax(145px,auto) 1fr;padding:11px 0;border-top:1px solid var(--line);font-size:.9rem;line-height:1.6}
+.practice-log time{color:var(--muted);font-variant-numeric:tabular-nums}
+.practice .panel>.hint:last-child{margin:12px 0 0}
+.practice textarea{min-height:76px}
+.practice-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:#e6f3ef;border-radius:12px;margin-bottom:22px}
+.practice-entry p{margin:0;font-size:.94rem;color:#225646}
+.practice-entry button{flex-shrink:0}
+@media(max-width:980px){
+ .practice-rooms{gap:6px}
+ .practice-tab{padding:11px 8px}
+ .practice-grid{grid-template-columns:1fr;gap:0}
+ .practice-log li{grid-template-columns:70px 1fr;gap:4px}
+ .practice-log span{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .practice-rooms{grid-template-columns:repeat(3,1fr);margin-bottom:14px}
+ .practice-tab{font-size:.95rem;text-align:center}
+ .practice-tab small{font-size:.8rem}
+ .practice .panel{padding:18px;margin-bottom:14px}
+ .practice-grid button,.practice-entry button{width:100%}
+ .practice-entry{flex-direction:column;align-items:stretch;padding:14px;gap:8px}
+ .practice-heading{gap:5px}
+ .practice-heading h2{font-size:1.08rem}
+}

@@ -12,6 +12,7 @@ from starlette.exceptions import HTTPException # 捕获框架错误
 from app.core import CONFIG, ROOT, audit, case_for, database, envelope, fail, password_hash, password_matches, require_role, token_hash # 复用核心模块
 from app.harness import generate, retrieve, rule_check, run_check # 运行受控智能体流程
 from app.seed import initialize # 初始化合成演示资料
+from app.skills import review_is_current
 from app.demo import public_demo # 提供独立的公开只读样本
 
 @asynccontextmanager # 在启动时初始化一次
@@ -196,8 +197,8 @@ def create_handoff(body: Handoff, user=Depends(current_user)): # 模型无权直
         case = case_for(conn, user["tenant"], run["case_id"]) # 提交时重新检查状态
         result = json.loads(run["result"]) # 核对原引用版本
         versions = {r["id"]: r["version"] for r in conn.execute("SELECT id,version FROM knowledge WHERE tenant=?", (user["tenant"],))} # 当前知识版本
-        if case["version"] != run["case_version"] or any(versions.get(e["id"]) != e["version"] for e in result["evidence"]): # 旧草稿不能直接执行
-            fail(409, "VERSION_CONFLICT", "资料已更新，请重新生成核对草稿") # 强制复核
+        if not review_is_current(case, result, versions): # 旧草稿不能直接执行
+            fail(409, "VERSION_CONFLICT", "资料或快照时效已变化，请重新生成核对草稿") # 强制复核
         receiver = conn.execute("SELECT id FROM users WHERE id=? AND tenant=? AND role='house' AND active=1", (body.receiver, user["tenant"])).fetchone() # 校验具体接手人
         if receiver is None: # 不能分派给其他酒店或停用人员
             fail(422, "INVALID_RECEIVER", "请选择本店有效客房人员") # 返回可纠正错误
@@ -211,8 +212,17 @@ def create_handoff(body: Handoff, user=Depends(current_user)): # 模型无权直
 def handoffs(user=Depends(current_user)): # 按租户范围读取
     """入参为认证用户；返回本店交接任务，认证失败401。"""
     with database() as conn: # 查询服务端持久化记录
-        rows = [dict(r) for r in conn.execute("SELECT h.*,u.name AS receiver_name FROM handoffs h JOIN users u ON u.id=h.receiver WHERE h.tenant=? ORDER BY h.created DESC", (user["tenant"],))] # 仅同租户
-    return envelope(rows) # 前台可核对实际接手状态
+        rows = [dict(r) for r in conn.execute(
+            """SELECT h.*, u.name AS receiver_name, r.result AS check_result
+               FROM handoffs h
+               JOIN users u ON u.id=h.receiver AND u.tenant=h.tenant
+               JOIN runs r ON r.id=h.run_id AND r.tenant=h.tenant
+               WHERE h.tenant=? ORDER BY h.created DESC""", (user["tenant"],)
+        )]
+    for row in rows:
+        # 只转发创建任务时的清单，避免暴露整段模型上下文或知识原文。
+        row["plan"] = json.loads(row.pop("check_result")).get("handoff")
+    return envelope(rows)
 
 @app.post("/api/handoffs/{task_id}/accept") # 指定接手人确认
 def accept(task_id: str, user=Depends(current_user)): # 管理员也不能冒充指定接手人
@@ -228,10 +238,10 @@ def accept(task_id: str, user=Depends(current_user)): # 管理员也不能冒充
             return envelope(dict(row)) # 返回原确认时间
         case = case_for(conn, user["tenant"], row["case_id"]) # 检查接手时仍是同一状态
         run = conn.execute("SELECT result FROM runs WHERE id=? AND tenant=?", (row["run_id"], user["tenant"])).fetchone() # 取回交接时依据
-        evidence = json.loads(run["result"])["evidence"] # 读取原始知识版本
+        result = json.loads(run["result"]) # 读取原始知识版本
         versions = {r["id"]: r["version"] for r in conn.execute("SELECT id,version FROM knowledge WHERE tenant=?", (user["tenant"],))} # 读取当前版本
-        if case["version"] != row["case_version"] or any(versions.get(e["id"]) != e["version"] for e in evidence): # 房态或规则变化都需重新审核
-            fail(409, "VERSION_CONFLICT", "房态或规则已更新，请前台重新核对后交接") # 保留旧记录
+        if case["version"] != row["case_version"] or not review_is_current(case, result, versions): # 房态或规则变化都需重新审核
+            fail(409, "VERSION_CONFLICT", "房态、规则或快照时效已变化，请前台重新核对后交接") # 保留旧记录
         conn.execute("UPDATE handoffs SET status='ACCEPTED',accepted=? WHERE id=?", (time.time(), task_id)) # 接手不是查房通过
         audit(conn, user, "handoff_accepted", task_id, {"meaning": "确认接手，不代表房间交付"}) # 写清动作含义
         result = dict(conn.execute("SELECT * FROM handoffs WHERE id=?", (task_id,)).fetchone()) # 读取确认时间

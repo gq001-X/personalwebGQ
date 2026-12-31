@@ -6,6 +6,7 @@ import time # 记录耗时与快照时间
 from datetime import datetime # 按本地业务日期统计配额
 from urllib.request import Request, urlopen # 标准库调用Ollama
 from pydantic import BaseModel, ConfigDict, Field # 验证模型输出格式
+from app.skills import assess_room, build_handoff, review_is_current
 from app.core import CONFIG, audit, case_for, database, fail # 复用安全边界
 
 GATE = threading.BoundedSemaphore(CONFIG["model"]["concurrency"]) # 保护单机推理资源
@@ -23,18 +24,10 @@ def retrieve(conn, tenant, question, case_id=None): # 先租户过滤再排序
     ranked = sorted(rows, key=lambda r: (sum(token in (r["title"] + r["body"]).lower() for token in tokens) + (2 if r["id"] in linked else 0)), reverse=True) # 排序保持租户边界
     return [r for r in ranked if r["id"] in linked or any(t in (r["title"] + r["body"]).lower() for t in tokens)][:CONFIG["harness"]["top_k"]] # 无匹配不臆造资料
 
-def rule_check(case): # 安全结论完全由代码产生
-    """入参为房态字典；返回风险原因列表，字段缺失时按未知状态拦截。"""
-    reasons = [] # 汇总所有风险而非只返回第一项
-    if case.get("cleaning") != "DONE": # 清扫信息不能由模型补全
-        reasons.append("清扫尚未确认完成") # 告知具体缺项
-    if case.get("inspection") != "PASSED": # 未查房必须转人工
-        reasons.append("查房未通过或记录缺失，请客房人员核实") # 禁止依据已清扫放行
-    if case.get("repair") not in ("PASSED", "NOT_APPLICABLE"): # 缺记录不等于无复查需求
-        reasons.append("维修复查尚未完成或依据缺失") # 保留必要复查
-    if time.time() - case.get("updated", 0) > CONFIG["app"]["snapshot_hours"] * 3600: # 保证时间边界由规则控制
-        reasons.append("快照已过期，暂未更新，不能作为当前房态承诺") # 展示过期状态
-    return reasons # 即使列表为空，也不提供自动放行权限
+def rule_check(case):
+    """保留原有房态列表接口。完整评估同时用于工作台和公开演练。"""
+    return assess_room(case)["reasons"]
+
 
 def reserve_usage(user): # 配额在调用之前原子扣减
     """入参为已认证用户；无返回值，超套餐配额时抛出429，数据库失败抛出异常。"""
@@ -84,15 +77,28 @@ def run_check(user, case_id, expected_version): # 一次完整Harness执行
         if case["version"] != expected_version: # 防止对旧页面直接执行
             fail(409, "VERSION_CONFLICT", "房态版本已变化，请刷新后核对") # 强制重新查看
         evidence = retrieve(conn, user["tenant"], "查房 维修 交接 快照", case_id) # 检索可追溯资料
-    reasons = rule_check(case) # 独立于模型确定风险
+    assessment = assess_room(case) # 独立于模型确定风险
     answer = generate(user, "解释这份房态快照还有哪些事项需要核实", evidence, case) # 模型只补充解释
     run_id = secrets.token_hex(12) # 独立运行标识
-    result = {"id": run_id, "case_id": case_id, "case_version": case["version"], "status": "NEEDS_REVIEW" if reasons else "RECORDS_COMPLETE", "reasons": reasons, "needs_human": True, "notice": "仅为记录核对，交付决定由授权人员完成", "answer": answer, "evidence": evidence, "as_of": case["updated"], "elapsed_ms": round((time.monotonic() - started) * 1000), "trace": ["认证与租户授权", "快照与版本校验", "知识检索与图谱关系", "确定性规则拦截", "本地模型解释" if answer["mode"] == "ollama" else "规则模板降级", "输出引用与承诺检查", "人工审核关口"], "prompt_version": CONFIG["harness"]["prompt_version"]} # 安全字段不来自模型
+    result = {
+        "id": run_id, "case_id": case_id, "case_version": case["version"],
+        **assessment, "handoff": build_handoff(case, assessment),
+        "notice": "仅为记录核对，交付决定由授权人员完成",
+        "answer": answer, "evidence": evidence, "as_of": case["updated"],
+        "elapsed_ms": round((time.monotonic() - started) * 1000),
+        "trace": [
+            "认证与租户授权", "快照与版本校验", "知识检索与图谱关系", "确定性规则拦截",
+            "本地模型解释" if answer["mode"] == "ollama" else "规则模板降级",
+            "输出引用与承诺检查", "人工审核关口",
+        ],
+        "prompt_version": CONFIG["harness"]["prompt_version"],
+    }
     with database() as conn: # 模型完成后再次核对当前版本
+        conn.execute("BEGIN IMMEDIATE")
         latest = case_for(conn, user["tenant"], case_id) # 拦截调用期间状态变化
         current_ids = {r["id"]: r["version"] for r in conn.execute("SELECT id,version FROM knowledge WHERE tenant=?", (user["tenant"],))} # 核对知识版本
-        if latest["version"] != case["version"] or any(current_ids.get(r["id"]) != r["version"] for r in evidence): # 过时解释不进入交接
-            fail(409, "VERSION_CONFLICT", "核对期间资料已更新，请重新核对") # 保持失败封闭
+        if not review_is_current(latest, result, current_ids): # 过时解释不进入交接
+            fail(409, "VERSION_CONFLICT", "核对期间资料或快照时效发生变化，请重新核对") # 保持失败封闭
         conn.execute("INSERT INTO runs VALUES(?,?,?,?,?,?,?)", (run_id, user["tenant"], user["id"], case_id, case["version"], json.dumps(result, ensure_ascii=False), time.time())) # 保存可回放运行
         audit(conn, user, "check", run_id, {"case": case_id, "version": case["version"], "mode": answer["mode"], "citations": answer["citations"]}) # 保存有限审计
     return result # 返回解释和证据

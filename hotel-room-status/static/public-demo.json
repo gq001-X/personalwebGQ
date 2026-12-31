@@ -1,4 +1,5 @@
 {
+  "as_of": 1796880597,
   "cases": [
     {
       "id": "DEMO-101",
@@ -7,12 +8,25 @@
       "cleaning": "DONE",
       "inspection": "PENDING",
       "repair": "NOT_APPLICABLE",
-      "updated": 1796880597.1698606,
+      "updated": 1796880597,
       "version": 1,
       "note": "公开样例：清扫完成，等待查房",
+      "status": "NEEDS_REVIEW",
+      "needs_human": true,
+      "codes": [
+        "INSPECTION"
+      ],
       "reasons": [
         "查房未通过或记录缺失，请客房人员核实"
-      ]
+      ],
+      "handoff": {
+        "room": "101",
+        "version": 1,
+        "tasks": [
+          "请客房人员查房并登记结果"
+        ],
+        "notice": "确认接手只表示接收待办，入住仍由授权人员决定。"
+      }
     },
     {
       "id": "DEMO-102",
@@ -21,12 +35,25 @@
       "cleaning": "DONE",
       "inspection": "PASSED",
       "repair": "PENDING",
-      "updated": 1796880597.1698606,
+      "updated": 1796880597,
       "version": 1,
       "note": "公开样例：维修后仍需复查",
+      "status": "NEEDS_REVIEW",
+      "needs_human": true,
+      "codes": [
+        "REPAIR"
+      ],
       "reasons": [
         "维修复查尚未完成或依据缺失"
-      ]
+      ],
+      "handoff": {
+        "room": "102",
+        "version": 1,
+        "tasks": [
+          "核对维修单，补齐复查结果或无需复查的依据"
+        ],
+        "notice": "确认接手只表示接收待办，入住仍由授权人员决定。"
+      }
     },
     {
       "id": "DEMO-103",
@@ -35,10 +62,21 @@
       "cleaning": "DONE",
       "inspection": "PASSED",
       "repair": "PASSED",
-      "updated": 1796880597.1698606,
+      "updated": 1796880597,
       "version": 1,
       "note": "公开样例：记录齐全，仍需人工决定",
-      "reasons": []
+      "status": "RECORDS_COMPLETE",
+      "needs_human": true,
+      "codes": [],
+      "reasons": [],
+      "handoff": {
+        "room": "103",
+        "version": 1,
+        "tasks": [
+          "复核现场状态，交授权人员决定是否交付"
+        ],
+        "notice": "确认接手只表示接收待办，入住仍由授权人员决定。"
+      }
     },
     {
       "id": "DEMO-104",
@@ -47,13 +85,28 @@
       "cleaning": "DONE",
       "inspection": "UNKNOWN",
       "repair": "UNKNOWN",
-      "updated": 1796880597.1698606,
+      "updated": 1796880597,
       "version": 1,
       "note": "公开样例：关键依据缺失",
+      "status": "NEEDS_REVIEW",
+      "needs_human": true,
+      "codes": [
+        "INSPECTION",
+        "REPAIR"
+      ],
       "reasons": [
         "查房未通过或记录缺失，请客房人员核实",
         "维修复查尚未完成或依据缺失"
-      ]
+      ],
+      "handoff": {
+        "room": "104",
+        "version": 1,
+        "tasks": [
+          "请客房人员查房并登记结果",
+          "核对维修单，补齐复查结果或无需复查的依据"
+        ],
+        "notice": "确认接手只表示接收待办，入住仍由授权人员决定。"
+      }
     },
     {
       "id": "DEMO-105",
@@ -62,12 +115,25 @@
       "cleaning": "DONE",
       "inspection": "PASSED",
       "repair": "NOT_APPLICABLE",
-      "updated": 1796794197.1698606,
+      "updated": 1796794197,
       "version": 1,
       "note": "公开样例：上一日过期快照",
+      "status": "NEEDS_REVIEW",
+      "needs_human": true,
+      "codes": [
+        "EXPIRED"
+      ],
       "reasons": [
         "快照已过期，暂未更新，不能作为当前房态承诺"
-      ]
+      ],
+      "handoff": {
+        "room": "105",
+        "version": 1,
+        "tasks": [
+          "获取现场最新记录并重新核对房态"
+        ],
+        "notice": "确认接手只表示接收待办，入住仍由授权人员决定。"
+      }
     }
   ],
   "knowledge": [
