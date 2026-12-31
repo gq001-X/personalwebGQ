@@ -43,7 +43,16 @@ def main(): # 命令行真实自测入口
             response = client.post("/api/handoffs/" + task["id"] + "/accept", headers=headers["house_a"]) # 指定人员确认
             assert response.json()["data"]["status"] == "ACCEPTED" # 接手状态落库
             response = client.post("/api/ask", headers=headers["admin_a"], json={"question": "房间已清扫但还未查房，应该如何交接？"}) # 使用固定验收题真实问答
-            response.raise_for_status(); assert response.json()["data"]["answer"]["mode"] == "ollama" # 必须实际调用成功
+            response.raise_for_status()
+            query = response.json()["data"]
+            answer, receipt = query["answer"], query["receipt"]
+            assert answer["mode"] == "ollama" and answer["model"] == CONFIG["model"]["name"]
+            assert answer["citations"] and set(answer["citations"]) <= {r["id"] for r in query["evidence"]}
+            log_response = client.get("/api/admin/audits", headers=headers["admin_a"])
+            log_response.raise_for_status()
+            row = next(r for r in log_response.json()["data"] if r["id"] == receipt["id"])
+            assert row["action"] == "rag_query" and row["created"] == receipt["created"]
+            assert json.loads(row["details"]) == {key: answer[key] for key in ("mode", "model", "citations")}
             response = client.post("/api/wiki/compile", headers=headers["admin_a"], json={"source_id": "a-check"}) # 模型整理草稿
             response.raise_for_status(); draft = response.json()["data"] # 不自动发布未经审核的自由文本
             assert draft["status"] == "DRAFT" # 发布需另行通过管理员界面审核

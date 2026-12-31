@@ -116,6 +116,42 @@ class MVPTests(unittest.TestCase): # 每个用例使用全新隔离数据
         self.assertEqual(data["answer"]["reason"], "NO_EVIDENCE") # 不伪造引用
         self.assertEqual(data["evidence"], []) # 返回真实空结果
 
+    def test_query_receipt_matches_saved_audit(self):
+        """用受控响应比对当前请求与审计，日志不得保存问题正文。"""
+        question = "查房规则怎么执行？"
+        answer = {"explanation": "转客房核实", "mode": "ollama", "model": "test-model", "citations": ["a-check"]}
+        with patch("app.main.generate", return_value=answer):
+            data = self.request("POST", "/api/ask", "front_a", json={"question": question}).json()["data"]
+        receipt = data["receipt"]
+        self.assertEqual(set(receipt), {"id", "action", "created"})
+        self.assertEqual(self.request("GET", "/api/admin/audits", "front_a").status_code, 403)
+        logs = self.request("GET", "/api/admin/audits").json()["data"]
+        row = next(r for r in logs if r["id"] == receipt["id"])
+        self.assertEqual(receipt["action"], "rag_query")
+        self.assertEqual(receipt, {k: row[k] for k in receipt})
+        self.assertEqual(json.loads(row["details"]), {k: answer[k] for k in ("mode", "model", "citations")})
+        self.assertNotIn(question, row["details"])
+
+    def test_rule_receipts_distinct_and_without_model(self):
+        """连续两次缺依据，日志可区分并且不冒充模型调用。"""
+        results = [self.request("POST", "/api/ask", "front_a", json={"question": "@@@**??"}).json()["data"] for _ in range(2)]
+        ids = {r["receipt"]["id"] for r in results}
+        self.assertEqual(len(ids), 2)
+        rows = self.request("GET", "/api/admin/audits").json()["data"]
+        matches = [json.loads(r["details"]) for r in rows if r["id"] in ids]
+        self.assertEqual(matches, [{"mode": "rules", "citations": []}] * 2)
+
+    def test_question_boundaries_and_recovery(self):
+        """检查空白、短输入和长度上限，错误后仍可继续提问。"""
+        for question in ("   ", "问", "长" * 801):
+            response = self.request("POST", "/api/ask", json={"question": question})
+            self.assertEqual(response.status_code, 422)
+            self.assertIn("2 到 800", response.json()["error"]["msg"])
+        for question in ("@@", "长" * 800):
+            response = self.request("POST", "/api/ask", json={"question": question})
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["data"]["answer"]["reason"], "NO_EVIDENCE")
+
     def test_logout_and_expiry(self): # 会话生命周期
         """无入参、无返回值；注销或过期令牌仍有效时失败。"""
         self.assertEqual(self.request("POST", "/api/logout", "front_a").status_code, 200) # 服务端注销

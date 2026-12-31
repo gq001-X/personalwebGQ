@@ -93,6 +93,8 @@ async def http_error(request, exc): # 不暴露内部堆栈
 @app.exception_handler(RequestValidationError) # 替换默认422响应
 async def input_error(request, exc): # 不回显含口令的原始入参
     """入参为请求与校验异常；返回422统一结构，不回显敏感输入。"""
+    if request.url.path == "/api/ask" and any(e["loc"] == ("body", "question") for e in exc.errors()):
+        return JSONResponse(envelope(error={"code": "INVALID_INPUT", "msg": "请输入 2 到 800 个字符的问题，首尾空白不计入长度。"}), status_code=422)
     return JSONResponse(envelope(error={"code": "INVALID_INPUT", "msg": "参数不完整或格式错误，请检查必填项"}), status_code=422) # 防止默认错误携带用户数据
 
 @app.exception_handler(Exception) # 处理不可预期错误
@@ -261,8 +263,12 @@ def ask(body: Ask, user=Depends(current_user)): # 先检索再生成
         evidence = retrieve(conn, user["tenant"], body.question) # 词项检索不是向量模型
     answer = generate(user, body.question, evidence) # 引用必须来自当前证据
     with database() as conn: # 保存查询审计，不记录秘密
-        audit(conn, user, "rag_query", "knowledge", {"citations": answer["citations"], "mode": answer["mode"]}) # 留下实际模型状态
-    return envelope({"answer": answer, "evidence": evidence}) # 前端可展开资料原文
+        details = {"citations": answer["citations"], "mode": answer["mode"]}
+        if answer["mode"] == "ollama":
+            details["model"] = answer["model"]
+        receipt = audit(conn, user, "rag_query", "knowledge", details)
+    # 仅回传当前请求的回执，完整日志仍限本店管理员查看。
+    return envelope({"answer": answer, "evidence": evidence, "receipt": receipt})
 
 @app.get("/api/graph") # 可查询关系图谱
 def graph(user=Depends(current_user)): # 只展示当前酒店对象与关系

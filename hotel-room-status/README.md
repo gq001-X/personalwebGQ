@@ -58,12 +58,16 @@ py -3.12 -m venv .venv # 首次建立隔离环境
 
 服务监听地址、端口、数据库、模型地址、超时、配额均在 `config.yaml`。口令使用 scrypt 加盐哈希；登录令牌随机生成，数据库只存令牌摘要。所有 `/api` 接口保持 `ok/data/error` 三键结构。
 
+## 同学互测
+
+[同学反馈、作者处理与复测结果](docs/同学互测与整改.md)分别列出免登录演练和本机接口的证据。登录工作台提问后，可对照回答下方的调用编号和本店管理员的“最近操作审计”。规则模式会明确标出本次未使用模型。
+
 ## 自测
 
-2026-12-31 在 Windows 和 Python 3.12.14 下复测。第一条命令使用临时库和受控模型响应，27 项全部通过。其余两条需先启动服务，在项目目录另开终端运行。
+2026-12-31 在 Windows 和 Python 3.12.14 下复测。第一条命令使用临时库和受控模型响应，30 项全部通过。其余两条需先启动服务，在项目目录另开终端运行。
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v # 独立临时数据库，27 项自动化测试，无需先启动服务
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v # 独立临时数据库，30 项自动化测试，无需先启动服务
 .\.venv\Scripts\python.exe scripts/verify.py # 验证运行中服务的认证与租户隔离
 .\.venv\Scripts\python.exe scripts/verify.py --model # 实际Ollama核对、问答、交接和Wiki草稿
 ```

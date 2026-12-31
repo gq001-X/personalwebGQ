@@ -34,7 +34,9 @@ py -3.12 -m venv .venv
 
 打开 [本机工作台](http://127.0.0.1:8765)，工作人员登录使用首次启动时在本机生成的合成账号。完整模型演示需要本机 Ollama 与 `qwen3:8b`。无模型也可运行测试和演练，问答页面会明确标出规则模式。
 
-**2026-12-31 验证**　[Python 测试](hotel-room-status/tests/) 27/27 通过，包括快照恰满 12 小时、超过 1 秒、换人接手和跨店访问。在隔离的本地服务上另跑 [真实模型验证](hotel-room-status/scripts/verify.py)，9 项通过。桌面 1440×900 和手机 390×844 两种浏览器视口均通过[网页流程测试](hotel-room-status/tests/practice.cjs)。[复现方法与范围](hotel-room-status/README.md#自测)
+**2026-12-31 验证**　[Python 测试](hotel-room-status/tests/) 30/30 通过，包括快照恰满 12 小时、超过 1 秒、换人接手和跨店访问。在隔离的本地服务上另跑 [真实模型验证](hotel-room-status/scripts/verify.py)，9 项通过。桌面 1440×900 和手机 390×844 两种浏览器视口均通过[网页流程测试](hotel-room-status/tests/practice.cjs)。[复现方法与范围](hotel-room-status/README.md#自测)
+
+[同学互测与整改记录](hotel-room-status/docs/同学互测与整改.md)　查看 五间房的 12 条演练记录、手机导航改动、问答回执和本机补测结果。
 
 ## 课程资料与历次提交
 

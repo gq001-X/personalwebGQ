@@ -53,12 +53,22 @@ async function check(browser, url, width, height) {
         assert.ok(response.ok(), "HTTP " + response.status());
         await page.locator(".room-card").first().waitFor();
         assert.equal(await page.locator(".room-card").count(), 5);
+        const guestNotice = /合成样例.*模型问答和交接写入需登录本机工作台/;
+        assert.match(await page.locator("#page-description").innerText(), guestNotice);
+        if (width <= 700) {
+            const heights = await page.locator("nav button:visible").evaluateAll(
+                buttons => buttons.map(b => b.getBoundingClientRect().height));
+            assert.equal(heights.length, 5);
+            assert.ok(heights.every(h => h >= 44), "手机导航按钮高度不足 44px");
+            console.log(width + "px 导航高度 " + heights.join(", ") + " CSS px");
+        }
         await screen("overview");
         await page.locator(".room-card").filter({hasText:"101 房"}).getByRole("button").click();
         assert.match(await page.locator("#dialog-body").innerText(), /查房未通过/);
         await click("用本房演练交接");
         assert.equal(new URL(page.url()).hash, "#handoff");
         assert.match(await page.locator(".practice-heading").innerText(), /101 房/);
+        assert.match(await page.locator("#page-description").innerText(), guestNotice);
         await click("确认分派");
         await status(/请先勾选/);
         await page.check("#practice-check");
@@ -97,6 +107,7 @@ async function check(browser, url, width, height) {
         assert.equal(record.events.length, 12);
         await page.reload();
         assert.equal(await page.inputValue("#practice-feedback"), "");
+        assert.match(await page.locator("#page-description").innerText(), guestNotice);
         assert.equal(await page.locator(".practice-log li").count(), 1);
         await click("房态总览");
         assert.equal(await page.locator("nav").evaluate(n => n.scrollWidth <= n.clientWidth), true);

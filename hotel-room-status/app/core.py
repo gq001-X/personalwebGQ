@@ -52,8 +52,10 @@ def token_hash(token): # 令牌只保存摘要
     return hashlib.sha256(token.encode()).hexdigest() # 原令牌只交给登录用户
 
 def audit(conn, user, action, target, details): # 记录与业务变更同事务的审计
-    """入参为连接、用户、动作、对象和详情；无返回值，写入失败时抛出异常回滚事务。"""
-    conn.execute("INSERT INTO audits(id,tenant,user_id,action,target,details,created) VALUES(?,?,?,?,?,?,?)", (secrets.token_hex(12), user["tenant"], user["id"], action, target, json.dumps(details, ensure_ascii=False), time.time())) # 不记录密码和令牌
+    """在当前事务内写入日志并返回本次回执，写入失败时抛出异常回滚事务。"""
+    audit_id, created = secrets.token_hex(12), time.time()
+    conn.execute("INSERT INTO audits(id,tenant,user_id,action,target,details,created) VALUES(?,?,?,?,?,?,?)", (audit_id, user["tenant"], user["id"], action, target, json.dumps(details, ensure_ascii=False), created)) # 不记录密码和令牌
+    return {"id": audit_id, "action": action, "created": created}
 
 def require_role(user, *roles): # 服务端决定岗位权限
     """入参为已认证用户和允许角色；无返回值，不满足时抛出403。"""
